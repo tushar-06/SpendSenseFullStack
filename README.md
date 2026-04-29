@@ -116,15 +116,3 @@
 
 ***mvn spring-boot:run***
 
-
-
-
-
-***### Frontend***
-
-***```bash***
-
-***cd frontend***
-
-***npm start***
-
