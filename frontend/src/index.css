@@ -1,0 +1,265 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   SMOOTH THEME TRANSITION — applies to every element
+   ============================================================ */
+*,
+*::before,
+*::after {
+  transition: background-color 0.3s ease, border-color 0.3s ease,
+    color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* ============================================================
+   CSS CUSTOM PROPERTIES — Dark (default)
+   ============================================================ */
+:root,
+body.dark {
+  --bg-primary:    #0f172a;
+  --bg-card:       #1e293b;
+  --bg-surface:    #0f172a;
+  --bg-input:      #1e293b;
+  --bg-hover:      rgba(30, 41, 59, 0.5);
+  --bg-gradient-s: #1e293b;
+  --bg-gradient-e: #0f172a;
+
+  --text-primary:   #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted:     #64748b;
+  --text-heading:   #ffffff;
+
+  --border-default: #1e293b;
+  --border-light:   #334155;
+  --border-dashed:  #334155;
+
+  --navbar-bg:     #1e293b;
+  --navbar-border: #1e293b;
+  --navbar-link:   #94a3b8;
+  --navbar-hover:  #f1f5f9;
+  --navbar-active: #3b82f6;
+
+  --toggle-bg:     #334155;
+  --toggle-hover:  #475569;
+  --toggle-color:  #f59e0b;
+
+  --scrollbar-track: #0f172a;
+  --scrollbar-thumb: #334155;
+  --scrollbar-hover: #475569;
+
+  --badge-bg:   rgba(59,130,246,0.15);
+  --badge-text: #93c5fd;
+  --badge-border: #1d4ed8;
+}
+
+/* ============================================================
+   CSS CUSTOM PROPERTIES — Light
+   ============================================================ */
+body.light {
+  --bg-primary:    #f1f5f9;
+  --bg-card:       #ffffff;
+  --bg-surface:    #e2e8f0;
+  --bg-input:      #f8fafc;
+  --bg-hover:      rgba(226, 232, 240, 0.6);
+  --bg-gradient-s: #f8fafc;
+  --bg-gradient-e: #e2e8f0;
+
+  --text-primary:   #0f172a;
+  --text-secondary: #475569;
+  --text-muted:     #94a3b8;
+  --text-heading:   #0f172a;
+
+  --border-default: #e2e8f0;
+  --border-light:   #cbd5e1;
+  --border-dashed:  #cbd5e1;
+
+  --navbar-bg:     #ffffff;
+  --navbar-border: #e2e8f0;
+  --navbar-link:   #64748b;
+  --navbar-hover:  #0f172a;
+  --navbar-active: #2563eb;
+
+  --toggle-bg:     #e0f2fe;
+  --toggle-hover:  #bae6fd;
+  --toggle-color:  #6366f1;
+
+  --scrollbar-track: #e2e8f0;
+  --scrollbar-thumb: #94a3b8;
+  --scrollbar-hover: #64748b;
+
+  --badge-bg:    #dbeafe;
+  --badge-text:  #1d4ed8;
+  --badge-border:#93c5fd;
+}
+
+/* ============================================================
+   BASE BODY
+   ============================================================ */
+@layer base {
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    @apply antialiased;
+  }
+}
+
+/* ============================================================
+   SEMANTIC COMPONENT CLASSES (theme-aware)
+   ============================================================ */
+@layer components {
+
+  /* Root wrapper */
+  .theme-root {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+  }
+
+  /* ---- Navbar ---- */
+  .navbar-themed {
+    background-color: var(--navbar-bg);
+    border-bottom: 1px solid var(--navbar-border);
+  }
+  .brand-text {
+    color: var(--text-heading);
+  }
+  .nav-link {
+    color: var(--navbar-link);
+  }
+  .nav-link:hover {
+    color: var(--navbar-hover);
+  }
+  .nav-link-active {
+    color: var(--navbar-active);
+  }
+  .nav-user-text {
+    color: var(--text-secondary);
+  }
+  .nav-icon-btn {
+    color: var(--navbar-link);
+  }
+  .nav-icon-btn:hover {
+    color: var(--navbar-hover);
+  }
+
+  /* ---- Theme Toggle Button ---- */
+  .theme-toggle-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 9999px;
+    background-color: var(--toggle-bg);
+    color: var(--toggle-color);
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+  }
+  .theme-toggle-btn:hover {
+    background-color: var(--toggle-hover);
+    transform: rotate(20deg) scale(1.1);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+  }
+
+  /* ---- Cards ---- */
+  .card {
+    background-color: var(--bg-card);
+    border-radius: 0.75rem;
+    border: 1px solid var(--border-default);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    padding: 1.5rem;
+  }
+
+  /* ---- Buttons ---- */
+  .btn-primary {
+    @apply bg-primary-600 hover:bg-primary-700 text-white font-medium py-2 px-4 rounded-lg transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2;
+    focus-ring-offset-color: var(--bg-primary);
+  }
+
+  /* ---- Input / Select fields ---- */
+  .input-field {
+    width: 100%;
+    background-color: var(--bg-input);
+    border: 1px solid var(--border-light);
+    border-radius: 0.5rem;
+    padding: 0.5rem 1rem;
+    color: var(--text-primary);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .input-field::placeholder {
+    color: var(--text-muted);
+  }
+  .input-field:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 1px #3b82f6;
+  }
+  .input-field option {
+    background-color: var(--bg-card);
+    color: var(--text-primary);
+  }
+}
+
+/* ============================================================
+   TAILWIND UTILITY OVERRIDES FOR LIGHT MODE
+   (targets classes used inside page components)
+   ============================================================ */
+
+/* Background overrides */
+body.light .bg-dark-bg   { background-color: var(--bg-primary) !important; }
+body.light .bg-dark-card { background-color: var(--bg-card)    !important; }
+
+/* Text overrides */
+body.light .text-white       { color: var(--text-heading)   !important; }
+body.light .text-dark-text   { color: var(--text-primary)   !important; }
+body.light .text-gray-300    { color: var(--text-secondary) !important; }
+body.light .text-gray-400    { color: var(--text-secondary) !important; }
+body.light .text-gray-500    { color: var(--text-muted)     !important; }
+body.light .text-gray-600    { color: var(--text-muted)     !important; }
+
+/* Border overrides */
+body.light .border-gray-700  { border-color: var(--border-light)   !important; }
+body.light .border-gray-800  { border-color: var(--border-default) !important; }
+
+/* Surface / panel overrides */
+body.light .bg-gray-800\/50,
+body.light .bg-gray-800     { background-color: var(--bg-surface)  !important; }
+body.light .bg-dark-bg.p-5  { background-color: var(--bg-surface)  !important; }
+
+/* Gradient card overrides (Dashboard summary cards) */
+body.light .bg-gradient-to-br.from-gray-800.to-gray-900 {
+  background: linear-gradient(to bottom right, var(--bg-gradient-s), var(--bg-gradient-e)) !important;
+}
+
+/* Hover row overrides */
+body.light .hover\:bg-gray-800\/50:hover { background-color: var(--bg-hover) !important; }
+
+/* Table dividers */
+body.light .divide-gray-800 > * + * { border-color: var(--border-default) !important; }
+
+/* Expense / Budget card inside budget list */
+body.light [class*="bg-dark-bg"] { background-color: var(--bg-surface) !important; }
+
+/* Badge / category pill */
+body.light .bg-primary-900\/50  { background-color: var(--badge-bg)     !important; }
+body.light .text-primary-300    { color:            var(--badge-text)   !important; }
+body.light .border-primary-700  { border-color:     var(--badge-border) !important; }
+
+/* Loading spinner track (keep accent color) */
+body.light .border-b-2.border-primary-500 { border-bottom-color: #3b82f6 !important; }
+
+/* Login / Register page bg */
+body.light .min-h-screen.flex.items-center.justify-center {
+  background-color: var(--bg-primary) !important;
+}
+
+/* ============================================================
+   SCROLLBAR
+   ============================================================ */
+::-webkit-scrollbar        { width: 8px; height: 8px; }
+::-webkit-scrollbar-track  { background: var(--scrollbar-track); }
+::-webkit-scrollbar-thumb  { background: var(--scrollbar-thumb); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--scrollbar-hover); }
+
